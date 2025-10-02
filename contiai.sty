@@ -1,0 +1,182 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{contiai}[2025/09/30 v1.0 ContiAI Tech Research Template, designed by Ming Wang]
+
+% --- Baseline packages ---
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{helvet}
+\RequirePackage{newtxtext}
+
+\RequirePackage[a4paper]{geometry}
+\geometry{
+  top=2.4cm,
+  bottom=3.1cm,
+  left=2.2cm,
+  right=2.2cm,
+  headheight=42pt,
+  headsep=20pt
+}
+
+\RequirePackage{graphicx}
+\RequirePackage{microtype}
+\RequirePackage{setspace}
+\RequirePackage{ragged2e}
+\RequirePackage{fancyhdr}
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{sectsty}
+\RequirePackage{enumitem}
+\RequirePackage{caption}
+\RequirePackage{tcolorbox}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+
+% --- Color palette ---
+\definecolor{contiAIBlue}{HTML}{0B8F5A}
+\definecolor{contiAIGray}{HTML}{1F2A24}
+\definecolor{contiAIGreen}{HTML}{7ADFA6}
+\definecolor{contiAIMist}{HTML}{E6F7EF}
+\definecolor{contiAIAccent}{HTML}{43C67A}
+
+% --- Basic spacing ---
+\linespread{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+
+% --- Header/footer styling ---
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\contiai@headlogo}{logo.pdf} % 默认 pdf 格式，和主文档一致
+\newcommand{\ContiAIHeaderLogo}[1]{\renewcommand{\contiai@headlogo}{#1}}
+\fancyhead[L]{\includegraphics[height=0.7cm]{\contiai@headlogo}}
+\fancyhead[R]{\textsf{\fontsize{20}{20}\selectfont \color{contiAIBlue}{ContiAI}}}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% --- Hyperref setup ---
+\hypersetup{
+  colorlinks=true,
+  linkcolor=contiAIBlue,
+  citecolor=contiAIGreen,
+  urlcolor=contiAIBlue,
+  pdfauthor={ContiAI Research Division},
+  pdfborder={0 0 0}
+}
+
+% --- Section formatting ---
+\sectionfont{\sffamily\bfseries}
+\subsectionfont{\sffamily\bfseries}
+\subsubsectionfont{\sffamily\bfseries}
+
+\titleformat{\section}
+  {\Large\sffamily\bfseries\color{contiAIBlue}}
+  {\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\large\sffamily\bfseries\color{contiAIAccent}}
+  {\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}
+  {\normalsize\sffamily\bfseries\color{contiAIGreen}}
+  {\thesubsubsection}{0.6em}{}
+
+% --- Captions ---
+\captionsetup{labelfont=bf,textfont=it,margin=10pt}
+
+% --- Lists ---
+\setlist{topsep=6pt,itemsep=3pt,parsep=2pt}
+
+% --- Title block command ---
+\newcommand{\TechTitle}[4]{%
+  \begin{center}
+    {\fontsize{22}{25}\selectfont\sffamily\bfseries\color{black}#1\\[8pt]}
+    \vspace{0.15cm}
+    {\large\sffamily\color{black}#2\\[4pt]}
+    {\large\sffamily\color{black}{#3}\\}
+    #4
+  \end{center}
+  \vspace{0.5em}
+}
+
+% --- Abstract environment ---
+\newenvironment{Abstract}{%
+  \begin{tcolorbox}[
+    colback=white,
+    colframe=contiAIBlue,
+    coltitle=white,
+    title=Abstract,
+    boxrule=0.7pt,
+    sharp corners,
+    before skip=12pt,
+    after skip=18pt,
+    left=14pt,
+    right=14pt
+  ]\itshape
+}{\end{tcolorbox}}
+
+% --- Key Insight environment ---
+\newenvironment{KeyInsight}[1][]{%
+  \begin{tcolorbox}[
+    colback=contiAIMist,
+    colframe=contiAIBlue,
+    title={Key Insight~#1},
+    colbacktitle=contiAIAccent,
+    boxrule=0.6pt,
+    sharp corners,
+    left=12pt,
+    right=12pt,
+    top=10pt,
+    bottom=10pt,
+    before skip=10pt,
+    after skip=12pt
+  ]
+}{\end{tcolorbox}}
+
+% --- Figure macro ---
+\newcommand{\ContiAIFigure}[4]{%
+  \begin{figure}[#1]
+    \centering
+    \includegraphics[width=#2]{#3}
+    \caption{#4}
+  \end{figure}
+}
+
+% --- Table environment ---
+\newenvironment{ContiAITable}[3]{%
+  \begin{table}[#1]
+    \centering
+    \caption{#2}
+    \begin{tabular}{#3}
+    \toprule
+}{%
+    \bottomrule
+    \end{tabular}
+  \end{table}
+}
+
+% --- Reference formatting ---
+\RequirePackage[numbers,sort&compress]{natbib}
+
+% --- Writing checklist environment ---
+\newenvironment{WritingChecklist}{%
+  \begin{tcolorbox}[
+    colback=white,
+    colframe=contiAIGray,
+    title=Drafting Checklist,
+    boxrule=0.5pt,
+    sharp corners,
+    before skip=10pt,
+    after skip=16pt,
+    left=14pt,
+    right=14pt
+  ]
+  \begin{enumerate}[label=\arabic*.]
+}{%
+  \end{enumerate}
+  \end{tcolorbox}
+}
+
+\endinput

@@ -1,0 +1,63 @@
+% !TEX TS-program = pdflatex
+\documentclass[11pt,a5paper]{article}
+
+\usepackage{contiai}
+\ContiAIHeaderLogo{logo.pdf}
+
+\begin{document}
+
+\TechTitle{Title: ContiAI Neural Systems}
+{Authors: San Zhang, Si Li}
+{Affiliation: ContiAI Research}
+{Email: \texttt{example@contiai.com.sg}}
+
+\begin{Abstract}
+We present the latest ContiAI research initiatives spanning adaptive inference, automated safety validation, and enterprise deployment governance. This template demonstrates how to combine a technology-forward brand aesthetic with Nature-inspired academic structure, while keeping executive context visible through curated summaries and callout modules.
+\end{Abstract}
+
+\begin{KeyInsight}
+Continuous telemetry audits paired with policy-aligned reinforcement learning reduced post-deployment incident rate by 34\% across three industrial pilots \cite{liu2024safety}.
+\end{KeyInsight}
+
+\section{Introduction}
+ContiAI's research programme blends industrial-scale engineering rigor with peer-reviewed academic methodologies. The layout balances leadership-readability with scholar-level depth, ensuring reproducibility, clarity, and storytelling. Foundational breakthroughs \cite{smith2023contiai} inform deployment guardrails articulated in our governance framework \cite{contiai2024governance}.
+
+\subsection{Template Philosophy}
+\begin{itemize}
+  \item \textbf{Narrative First:} Lead with the executive summary, then drill into technical contributions with clear subsectioning.
+  \item \textbf{Evidence-Rich:} Anchor claims with figures, tables, and inline citations from peer-reviewed sources or internal reports.
+  \item \textbf{Brand Consistency:} Use ContiAI's color palette for emphasis while keeping typography restrained for academic tone.
+\end{itemize}
+
+\section{System Overview}
+Figure~\ref{fig:system} illustrates the ContiAI neural systems stack, connecting sensor streams to adaptive model ensembles and monitoring controls. Use the provided graphics slot for high-resolution exports from your design team or generate vector assets using TikZ/PGF if preferred.
+
+\ContiAIFigure{ht}{0.9\linewidth}{figures/sample-system-diagram.png}{ContiAI autonomous intelligence stack with decoupled monitoring and inference layers.}
+\label{fig:system}
+
+\section{Experiment Design}
+Outline dataset provenance, training curricula, and evaluation protocols. Employ tables for dataset statistics and ablation studies.
+
+\begin{ContiAITable}{ht}{Model deployment latency and safety incidents across pilot sites.}{lcc}
+Site & Median Latency (ms) & Incident Rate (\%) \\
+\midrule
+Shenzhen Robotics Hub & 42 & 0.6 \\
+Munich Autonomous Logistics & 47 & 0.8 \\
+Austin Sensor Lab & 38 & 0.4 \\
+\end{ContiAITable}
+
+\section{Results}
+Discuss quantitative findings with emphasis on effect sizes and relevance to ContiAI's product roadmap. Cite comparative baselines and highlight statistically significant improvements.
+
+\begin{KeyInsight}[Scaling]
+Scaling the Sentinel corpus with synthetic perturbations introduced by the Data Office \cite{contiai2023datasheet} improved robustness to edge-case sensor drift without sacrificing throughput.
+\end{KeyInsight}
+
+\section{Writing Instructions}
+\input{sections/writing-instructions.tex}
+
+% \section*{References}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

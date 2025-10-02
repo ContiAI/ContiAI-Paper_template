@@ -1,0 +1,15 @@
+\begin{WritingChecklist}
+  \item Start every section with a single-sentence takeaway before elaborating on supporting evidence.
+  \item Cross-reference internal datasets and pipelines with immutable identifiers to enable reproducibility audits.
+  \item Use \texttt{KeyInsight} boxes sparingly (no more than one per major section) to highlight actionable outcomes for leadership.
+  \item Maintain neutral, evidence-based tone; avoid marketing language and quantify uncertainties.
+  \item Append detailed methodology and ablation logs in supplementary material if space becomes constrained.
+\end{WritingChecklist}
+
+\textbf{Citation Guidance:} Prefer peer-reviewed literature, then ContiAI internal reports. When referencing internal work, include ownership team and access path. The bundled bibliography style outputs compressed numeric citations aligned with Nature's conventions.
+
+\textbf{Figures:} Export diagrams with a dark background removed or flattened. Use \verb|\ContiAIFigure| helper to maintain consistent sizing. Vector (PDF/SVG) assets are preferred for crisp print output.
+
+\textbf{Tables:} The \verb|ContiAITable| environment wraps \verb|tabularx| with ContiAI typography defaults. Adjust column specifiers to balance alignment and readability.
+
+\textbf{Review Workflow:} Before delivery, run \verb|xelatex| followed by \verb|bibtex| and a final pair of \verb|xelatex| passes. Submit generated PDF with a change-log summarizing experimental deltas versus previous revisions.
